@@ -1,0 +1,50 @@
+graph TD
+    subgraph "VALIDACIONES HITO 2"
+        A1["Fase 1 - Paso 1:\nEjecucion de Ingesta y Transformacion (3 años)"]
+        A2["Fase 1 - Paso 2:\nMCIU valida datos iniciales - Esquema Validación\n(Maestros Personas, A&R, Tematicas)"]
+        B1["Fase 2 - Paso 3:\nMCIU realiza pruebas funcionales\nsobre la Interfaz Web - Esquema Validación"]
+        B2["Fase 2 - Paso 4:\nMCIU aplica modificaciones manuales\na traves de la Interfaz - Esquema Validación"]
+        C{"¿Es correcta la funcionalidad de la interfaz?"}
+        E["Hito 2 Completado\nRecepcion del OK formal de Validacion"]
+    end
+
+    subgraph "VALIDACIONES ADELANTO HITO 3"
+        H["Lanzamiento Prueba de Persistencia (año extra)\n(procesando +1 año - Esquema Validación)"]
+        F["Lanzamiento de procesos\npara los 8 años restantes"]
+        G["Carga final en el entorno GOLD"]
+        I{"¿Es correcta la persistencia de los cambios?"}
+        K{"¿Es correcta la validación de los datos/modelo?"}
+        J["Hito 3 Completado\nRecepción del OK formal de Validacion"]
+    end
+
+    A1 --> A2
+    A2 --> B1
+    B1 --> B2
+    B2 --> C
+
+    A2 --> F
+    B2 --> H
+
+    H --> I
+    G --> K
+    
+    C -- Si --> E
+    I -- Si --> J
+    K -- Si --> J
+
+    F --> G
+
+  
+
+
+
+    style A1 fill:#cce5ff,stroke:#333,stroke-width:2px
+    style A2 fill:#cce5ff,stroke:#333,stroke-width:2px
+    style B1 fill:#fff2cc,stroke:#333,stroke-width:2px
+    style B2 fill:#fff2cc,stroke:#333,stroke-width:2px
+    style C fill:#f8d7da,stroke:#333,stroke-width:2px
+    style E fill:#d4edda,stroke:#333,stroke-width:2px
+    style F fill:#e2d9f3,stroke:#333,stroke-width:2px
+    style G fill:#d1c4e9,stroke:#333,stroke-width:2px
+    style H fill:#e2e2e2,stroke:#333,stroke-width:2px
+
